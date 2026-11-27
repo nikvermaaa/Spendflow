@@ -43,9 +43,9 @@ export default function DashboardPage() {
     if (isInitial) setLoading(true);
     try {
       const [requestsRes, statsRes, budgetsRes] = await Promise.all([
-        fetch("/api/requests"),
-        fetch("/api/stats"),
-        fetch("/api/departments"),
+        fetch("/api/requests", { cache: "no-store" }),
+        fetch("/api/stats", { cache: "no-store" }),
+        fetch("/api/departments", { cache: "no-store" }),
       ]);
 
       const [requestsData, statsData, budgetsData] = await Promise.all([

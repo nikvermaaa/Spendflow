@@ -15,7 +15,7 @@ const { Server } = require("@modelcontextprotocol/sdk/server/index.js");
 const { StdioServerTransport } = require("@modelcontextprotocol/sdk/server/stdio.js");
 const { ListToolsRequestSchema, CallToolRequestSchema } = require("@modelcontextprotocol/sdk/types.js");
 
-const APP_URL = process.env.SPENDFLOW_URL || "http://localhost:3000";
+const APP_URL = process.env.SPENDFLOW_URL || "https://spendfloww.vercel.app";
 const DATA_FILE = path.join(__dirname, "data", "spendflow.json");
 
 // Helper: HTTP request to SpendFlow API with fallback to direct file manipulation
@@ -36,7 +36,7 @@ async function apiRequest(endpoint, method = "GET", payload = null) {
           "Content-Type": "application/json",
           ...(bodyData ? { "Content-Length": Buffer.byteLength(bodyData) } : {}),
         },
-        timeout: 3000,
+        timeout: 15000,
       };
 
       const req = client.request(options, (res) => {
@@ -51,12 +51,14 @@ async function apiRequest(endpoint, method = "GET", payload = null) {
         });
       });
 
-      req.on("error", () => {
+      req.on("error", (err) => {
+        console.error(`[SpendFlow MCP] API request error (${APP_URL}${endpoint}):`, err.message);
         // Fallback to local file if web server is not running
         resolve(fallbackFileOperation(endpoint, method, payload));
       });
 
       req.on("timeout", () => {
+        console.error(`[SpendFlow MCP] API request timed out after 15s (${APP_URL}${endpoint})`);
         req.destroy();
         resolve(fallbackFileOperation(endpoint, method, payload));
       });
