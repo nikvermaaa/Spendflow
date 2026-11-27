@@ -183,17 +183,6 @@ http://localhost:3000
 npm run build
 npm run start
 ```
-
----
-
-## Deploying to Vercel (1 Minute)
-
-1. Push your repository to GitHub.
-2. Go to [vercel.com](https://vercel.com) and click **"Add New Project"**.
-3. Select your `spendflow` GitHub repository.
-4. Click **Deploy**. Vercel will build and deploy the Next.js App Router app and serverless APIs automatically.
-5. *(Optional)* Update your Claude Desktop `SPENDFLOW_URL` environment variable to point to your new `.vercel.app` domain.
-
 ---
 
 ## Business Model & Unit Economics
