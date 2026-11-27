@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "spendflow": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/volo/mcp-server.js"],
+      "env": {
+        "SPENDFLOW_URL": "http://localhost:3000"
+      }
+    }
+  }
+}
