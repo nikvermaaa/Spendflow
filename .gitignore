@@ -41,6 +41,12 @@ data/spendflow.json
 # PDFs & Assignment Prompts
 *.pdf
 
+# Personal Pitch & Interview Prep Notes
+PITCH_PREP.md
+pitch_prep.md
+*pitch*.md
+*prep*.md
+
 # Vercel & Deployment
 .vercel
 
