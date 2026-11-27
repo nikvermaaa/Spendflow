@@ -1,7 +1,7 @@
 "use strict";
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { 
   CreditCard, 
   Cpu, 
@@ -26,6 +26,55 @@ export function Navbar({
   onResetData,
   isResetting,
 }: NavbarProps) {
+  const [activeSection, setActiveSection] = useState<string>("overview");
+
+  useEffect(() => {
+    // Initial sync with URL hash if present
+    if (typeof window !== "undefined") {
+      const currentHash = window.location.hash.replace("#", "");
+      if (currentHash && ["overview", "architecture", "budgets", "ledger"].includes(currentHash)) {
+        setActiveSection(currentHash);
+      }
+    }
+
+    const handleScroll = () => {
+      const sections = ["ledger", "budgets", "architecture", "overview"];
+      const scrollPos = window.scrollY + 140; // account for navbar + margin
+      for (const sectionId of sections) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const top = el.offsetTop;
+          if (scrollPos >= top) {
+            setActiveSection(sectionId);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    setActiveSection(id);
+    const element = document.getElementById(id);
+    if (element) {
+      const navHeader = document.querySelector("header");
+      const navHeight = navHeader ? navHeader.offsetHeight : 68;
+      const gap = 24; // 24px clean black breathing margin below navbar
+      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+      const offsetPosition = Math.max(0, elementPosition - navHeight - gap);
+
+      window.scrollTo({
+        top: id === "overview" && window.scrollY < 200 ? 0 : offsetPosition,
+        behavior: "smooth",
+      });
+      window.history.pushState(null, "", `#${id}`);
+    }
+  };
+
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-black/85 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -46,17 +95,41 @@ export function Navbar({
           </div>
 
           {/* Center Navigation Links (Woday Style) */}
-          <nav className="hidden lg:flex items-center space-x-8 text-xs font-medium text-neutral-400">
-            <a href="#overview" className="text-white transition hover:text-white">
+          <nav className="hidden lg:flex items-center space-x-8 text-xs font-medium">
+            <a
+              href="#overview"
+              onClick={(e) => handleNavClick(e, "overview")}
+              className={`transition ${
+                activeSection === "overview" ? "text-white" : "text-neutral-400 hover:text-white"
+              }`}
+            >
               Overview
             </a>
-            <a href="#architecture" className="hover:text-white transition">
+            <a
+              href="#architecture"
+              onClick={(e) => handleNavClick(e, "architecture")}
+              className={`transition ${
+                activeSection === "architecture" ? "text-white" : "text-neutral-400 hover:text-white"
+              }`}
+            >
               Zero-AI Engine
             </a>
-            <a href="#budgets" className="hover:text-white transition">
+            <a
+              href="#budgets"
+              onClick={(e) => handleNavClick(e, "budgets")}
+              className={`transition ${
+                activeSection === "budgets" ? "text-white" : "text-neutral-400 hover:text-white"
+              }`}
+            >
               Budgets
             </a>
-            <a href="#ledger" className="hover:text-white transition">
+            <a
+              href="#ledger"
+              onClick={(e) => handleNavClick(e, "ledger")}
+              className={`transition ${
+                activeSection === "ledger" ? "text-white" : "text-neutral-400 hover:text-white"
+              }`}
+            >
               Ledger
             </a>
           </nav>

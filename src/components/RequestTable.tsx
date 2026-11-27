@@ -96,7 +96,7 @@ export function RequestTable({
   };
 
   return (
-    <div className="rounded-[28px] bg-[#0c0c0c] border border-white/[0.08] overflow-hidden" id="ledger">
+    <div className="rounded-[28px] bg-[#0c0c0c] border border-white/[0.08] overflow-hidden scroll-mt-24" id="ledger">
       {/* Header & Filter Controls (Woday Pill Tabs) */}
       <div className="p-5 sm:p-6 border-b border-white/[0.06] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">

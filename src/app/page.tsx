@@ -162,7 +162,7 @@ export default function DashboardPage() {
         {/* =========================================================================
             1. HERO SECTION (Woday Typography & Aesthetic)
            ========================================================================= */}
-        <section className="text-center py-6 sm:py-12 space-y-6 max-w-4xl mx-auto" id="overview">
+        <section className="text-center py-6 sm:py-12 space-y-6 max-w-4xl mx-auto scroll-mt-24" id="overview">
           {/* Eyebrow Pill */}
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.12] text-xs text-neutral-300">
             <span className="h-1.5 w-1.5 rounded-full bg-white"></span>
@@ -228,7 +228,7 @@ export default function DashboardPage() {
         {/* =========================================================================
             3. SIGNATURE WODAY HIGH-CONTRAST "ISLAND" CONTAINER (White Section)
            ========================================================================= */}
-        <section className="woday-island p-8 sm:p-14 my-10 shadow-2xl relative overflow-hidden" id="architecture">
+        <section className="woday-island p-8 sm:p-14 my-10 shadow-2xl relative overflow-hidden scroll-mt-24" id="architecture">
           <div className="max-w-4xl mx-auto space-y-8">
             {/* Header */}
             <div className="text-center space-y-3">

@@ -25,7 +25,7 @@ export function BudgetHealth({
   }
 
   return (
-    <div className="p-6 sm:p-7 rounded-[28px] bg-[#0c0c0c] border border-white/[0.08]" id="budgets">
+    <div className="p-6 sm:p-7 rounded-[28px] bg-[#0c0c0c] border border-white/[0.08] scroll-mt-24" id="budgets">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
         <div>
           <h2 className="text-lg font-bold text-white tracking-tight">
