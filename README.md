@@ -106,7 +106,7 @@ You can connect your own Claude Desktop directly to the SpendFlow MCP server on 
 *(Note: If testing against a live Vercel deployment, replace `"http://localhost:3000"` with your Vercel URL!)*
 
 #### 3. Restart Claude Desktop
-You will see the hammer icon (🔨) appear in Claude with SpendFlow's tools ready!
+And it is ready
 
 ---
 
