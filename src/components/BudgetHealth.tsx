@@ -20,21 +20,23 @@ export function BudgetHealth({
 }: BudgetHealthProps) {
   if (loading) {
     return (
-      <div className="p-6 rounded-2xl bg-gray-900/60 border border-gray-800 animate-pulse h-48" />
+      <div className="p-8 rounded-[28px] bg-neutral-900/40 border border-white/[0.06] animate-pulse h-52" />
     );
   }
 
   return (
-    <div className="p-5 rounded-2xl bg-gray-900/60 border border-gray-800/80">
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center space-x-2">
-          <Layers className="h-4 w-4 text-indigo-400" />
-          <h2 className="text-sm font-semibold text-white tracking-wide">
-            Department Budget Allocations
+    <div className="p-6 sm:p-7 rounded-[28px] bg-[#0c0c0c] border border-white/[0.08]" id="budgets">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+        <div>
+          <h2 className="text-lg font-bold text-white tracking-tight">
+            Department Budget Guardrails
           </h2>
+          <p className="text-xs text-[#757575] mt-0.5">
+            Real-time monthly caps enforced by SpendFlow as Claude submits spend requests
+          </p>
         </div>
-        <span className="text-xs text-gray-400">
-          Click any department to filter table
+        <span className="text-[11px] text-[#757575] hidden sm:block">
+          Select any department to filter requests
         </span>
       </div>
 
@@ -49,49 +51,57 @@ export function BudgetHealth({
             <button
               key={b.department}
               onClick={() => onSelectDepartment(isSelected ? "" : b.department)}
-              className={`p-3.5 rounded-xl border text-left transition relative overflow-hidden group ${
+              className={`p-4 rounded-[20px] border text-left transition-all duration-200 relative overflow-hidden group ${
                 isSelected
-                  ? "bg-indigo-950/40 border-indigo-500/80 ring-1 ring-indigo-500/30"
-                  : "bg-gray-950/40 border-gray-800/80 hover:border-gray-700 hover:bg-gray-800/20"
+                  ? "bg-white/[0.08] border-white text-white shadow-lg"
+                  : "bg-black/50 border-white/[0.08] hover:border-white/20 hover:bg-white/[0.03]"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-gray-200">
+                <span className="text-xs font-bold text-white tracking-tight">
                   {b.department}
                 </span>
-                <span className="text-xs font-medium text-gray-400">
+                <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                  isSelected 
+                    ? "bg-white text-black"
+                    : isOverLimit
+                    ? "bg-rose-500/10 text-rose-400 border border-rose-500/20"
+                    : isWarning
+                    ? "bg-amber-500/10 text-amber-300 border border-amber-500/20"
+                    : "bg-white/[0.06] text-neutral-300 border border-white/[0.08]"
+                }`}>
                   {percentage}%
                 </span>
               </div>
 
               {/* Progress bar */}
-              <div className="mt-2.5 w-full bg-gray-800/80 rounded-full h-1.5 overflow-hidden">
+              <div className="mt-3 w-full bg-neutral-800 rounded-full h-1.5 overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
                     isOverLimit
                       ? "bg-rose-500"
                       : isWarning
                       ? "bg-amber-400"
-                      : "bg-indigo-500"
+                      : "bg-white"
                   }`}
                   style={{ width: `${Math.min(percentage, 100)}%` }}
                 />
               </div>
 
-              <div className="mt-2.5 flex items-center justify-between text-[11px] text-gray-400">
+              <div className="mt-3 flex items-center justify-between text-[11px] text-[#757575]">
                 <span>
-                  <strong className="text-gray-200 font-medium">
+                  <strong className="text-white font-medium">
                     ${b.spent.toLocaleString()}
                   </strong>{" "}
                   / ${b.monthlyBudget.toLocaleString()}
                 </span>
                 {isOverLimit ? (
-                  <span className="text-rose-400 flex items-center space-x-1 font-medium">
+                  <span className="text-rose-400 flex items-center space-x-1 font-semibold">
                     <AlertTriangle className="h-3 w-3 inline" />
-                    <span>Over cap</span>
+                    <span>Over limit</span>
                   </span>
                 ) : (
-                  <span>${(b.monthlyBudget - b.spent).toLocaleString()} left</span>
+                  <span>${(b.monthlyBudget - b.spent).toLocaleString()} headroom</span>
                 )}
               </div>
             </button>

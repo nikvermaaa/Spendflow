@@ -3,29 +3,60 @@
 @tailwind utilities;
 
 :root {
-  --background: #0b0f19;
-  --foreground: #f3f4f6;
+  --background: #000000;
+  --foreground: #ffffff;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-family: -apple-system, BlinkMacSystemFont, "Inter Display", "Inter", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv09", "cv11";
+  letter-spacing: -0.015em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
 }
 
-/* Custom scrollbars */
+/* Woday-style smooth scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #111827;
+  background: #000000;
 }
 ::-webkit-scrollbar-thumb {
-  background: #374151;
+  background: #262626;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4b5563;
+  background: #404040;
+}
+
+/* Woday high-contrast card and pill utilities */
+.woday-pill {
+  border-radius: 9999px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.woday-card {
+  background-color: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.woday-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.woday-island {
+  background-color: #ffffff;
+  color: #000000;
+  border-radius: 40px;
+}
+@media (min-width: 640px) {
+  .woday-island {
+    border-radius: 48px;
+  }
 }

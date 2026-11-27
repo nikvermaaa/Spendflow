@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SpendFlow | Zero-AI-Cost Spend & Vendor Approval Hub",
+  title: "SpendFlow — Corporate spend, beautifully connected",
   description:
-    "A modern corporate spend and vendor approval platform powered by Claude via MCP with zero AI inside.",
+    "An all-in-one corporate spend and vendor approval hub powered by Claude via MCP with zero AI inside.",
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <body className="bg-gray-950 text-gray-100 min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
+      <body className="bg-black text-white min-h-screen antialiased selection:bg-white selection:text-black font-sans">
         {children}
       </body>
     </html>

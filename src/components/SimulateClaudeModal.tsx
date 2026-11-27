@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, Sparkles, Send, CheckCircle2, ArrowRight, Bot } from "lucide-react";
+import { X, Sparkles, Send, CheckCircle2, Bot } from "lucide-react";
 import { SpendRequest } from "@/types";
 
 interface SimulateClaudeModalProps {
@@ -86,7 +86,6 @@ export function SimulateClaudeModal({
 
     try {
       const preset = PRESET_PROMPTS[selectedPreset];
-      // Post to the actual SpendFlow API endpoint as source claude_mcp
       const res = await fetch("/api/requests", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -111,53 +110,53 @@ export function SimulateClaudeModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-xl bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl overflow-hidden my-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-xl bg-[#0d0d0d] border border-white/10 rounded-[30px] shadow-2xl overflow-hidden my-8">
         {/* Header */}
-        <div className="p-5 border-b border-gray-800 flex items-center justify-between bg-gray-950/80">
-          <div className="flex items-center space-x-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white shadow">
-              <Bot className="h-5 w-5" />
+        <div className="p-6 border-b border-white/[0.08] flex items-center justify-between bg-black/50">
+          <div className="flex items-center space-x-3.5">
+            <div className="h-10 w-10 rounded-[12px] bg-gradient-to-b from-neutral-800 to-neutral-950 flex items-center justify-center text-white border border-white/20 shadow">
+              <Bot className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white flex items-center space-x-2">
+              <h3 className="text-base font-bold text-white tracking-tight flex items-center space-x-2">
                 <span>Claude MCP Simulator</span>
-                <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-800">
+                <span className="text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full bg-white/[0.08] text-white border border-white/15">
                   Instant Test
                 </span>
               </h3>
-              <p className="text-xs text-gray-400">
-                Experience how Claude parses messy human requests into live structured spend
+              <p className="text-xs text-[#757575] mt-0.5">
+                Simulate Claude invoking the MCP tool to create a spend request
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition"
+            className="p-2 rounded-full text-neutral-400 hover:text-white hover:bg-white/[0.08] transition"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Content */}
         <div className="p-6 space-y-4 text-xs">
           <div>
-            <label className="block text-xs font-semibold text-gray-300 mb-2">
-              Select Sample Prompt Scenario:
+            <label className="block text-xs font-semibold text-neutral-300 mb-2">
+              Select Sample Scenario:
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {PRESET_PROMPTS.map((p, idx) => (
                 <button
                   key={idx}
                   onClick={() => handleSelectPreset(idx)}
-                  className={`p-2.5 rounded-xl text-left border transition ${
+                  className={`p-3 rounded-[16px] text-left border transition ${
                     selectedPreset === idx
-                      ? "bg-purple-950/60 border-purple-500 text-purple-200 ring-1 ring-purple-500/40"
-                      : "bg-gray-950 text-gray-400 border-gray-800 hover:border-gray-700"
+                      ? "bg-white text-black border-white shadow-md font-semibold"
+                      : "bg-black text-[#757575] border-white/10 hover:border-white/20 hover:text-white"
                   }`}
                 >
-                  <div className="font-semibold text-white">{p.title}</div>
-                  <div className="text-[10px] text-gray-400 mt-0.5 truncate">
+                  <div className="text-xs tracking-tight">{p.title}</div>
+                  <div className="text-[10px] opacity-70 mt-0.5 truncate">
                     ${p.parsed.amount}/{p.parsed.frequency}
                   </div>
                 </button>
@@ -166,20 +165,20 @@ export function SimulateClaudeModal({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-300 mb-1">
+            <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
               Natural Language Prompt (what user types in Claude):
             </label>
-            <div className="p-3 rounded-xl bg-gray-950 border border-gray-800 text-gray-200 font-mono text-xs leading-relaxed">
+            <div className="p-3.5 rounded-[16px] bg-black border border-white/10 text-white font-mono text-xs leading-relaxed">
               "{customPrompt}"
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-gray-950/80 border border-gray-800 space-y-2">
-            <div className="flex items-center space-x-1.5 text-indigo-400 font-semibold text-[11px] uppercase tracking-wider">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>What Claude MCP Structures (Zero AI cost to app)</span>
+          <div className="p-4 rounded-[18px] bg-black border border-white/[0.08] space-y-2">
+            <div className="flex items-center space-x-1.5 text-neutral-400 font-semibold text-[11px] uppercase tracking-wider">
+              <Sparkles className="h-3 w-3 text-white" />
+              <span>What Claude Structures via MCP ($0 AI cost to app)</span>
             </div>
-            <div className="grid grid-cols-2 gap-2 text-gray-300 text-[11px]">
+            <div className="grid grid-cols-2 gap-2 text-[#888888] text-[11px]">
               <div>• Vendor: <strong className="text-white">{PRESET_PROMPTS[selectedPreset].parsed.vendorName}</strong></div>
               <div>• Cost: <strong className="text-white">${PRESET_PROMPTS[selectedPreset].parsed.amount}</strong></div>
               <div>• Dept: <strong className="text-white">{PRESET_PROMPTS[selectedPreset].parsed.department}</strong></div>
@@ -188,38 +187,38 @@ export function SimulateClaudeModal({
           </div>
 
           {successResult && (
-            <div className="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-800/80 text-emerald-200 space-y-1 animate-fade-in">
-              <div className="flex items-center space-x-2 font-semibold text-xs">
+            <div className="p-4 rounded-[18px] bg-white/[0.06] border border-white/20 text-white space-y-1">
+              <div className="flex items-center space-x-2 font-bold text-xs">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                <span>Successfully created in SpendFlow! (ID: #{successResult.id})</span>
+                <span>Created in SpendFlow! (ID: #{successResult.id})</span>
               </div>
-              <p className="text-[11px] text-emerald-300/80">
-                The record has landed on the live dashboard and is pending finance approval. You can close this modal and edit it!
+              <p className="text-[11px] text-[#888888]">
+                Landed on the live dashboard. You can close this modal, view it in the ledger, and click Edit & Audit.
               </p>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-gray-800 flex items-center justify-between bg-gray-950/60">
-          <span className="text-[11px] text-gray-400">
-            Calls live <code>/api/requests</code> via MCP schema
+        <div className="p-5 border-t border-white/[0.08] flex items-center justify-between bg-black/50">
+          <span className="text-[11px] text-[#757575]">
+            Calls <code>/api/requests</code> via MCP schema
           </span>
 
           <div className="flex items-center space-x-2">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-medium text-gray-400 hover:text-white bg-gray-800/80 hover:bg-gray-800 transition"
+              className="px-4 py-2 rounded-full text-xs font-medium text-neutral-400 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] transition"
             >
               Close
             </button>
             <button
               onClick={handleSimulate}
               disabled={isProcessing}
-              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 shadow-md shadow-indigo-600/30 transition"
+              className="inline-flex items-center space-x-1.5 px-5 py-2 rounded-full text-xs font-bold text-black bg-white hover:bg-neutral-200 shadow-md transition active:scale-95"
             >
               <Send className="h-3.5 w-3.5" />
-              <span>{isProcessing ? "Sending via MCP..." : "Simulate Claude Call"}</span>
+              <span>{isProcessing ? "Processing..." : "Simulate Claude Call"}</span>
             </button>
           </div>
         </div>
