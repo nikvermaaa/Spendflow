@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Woday-style Obsidian Squircle -->
+  <rect width="32" height="32" rx="8" fill="#0A0A0A" />
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1.5" />
+
+  <!-- SpendFlow Credit Card / Ledger Glyph -->
+  <rect x="6" y="8" width="20" height="16" rx="3" stroke="#FFFFFF" stroke-width="1.75" />
+  <line x1="6" y1="13" x2="26" y2="13" stroke="#FFFFFF" stroke-width="1.75" />
+  
+  <!-- Smart Chip / Pulse Indicator -->
+  <rect x="9.5" y="16.5" width="3.5" height="3" rx="0.75" fill="#FFFFFF" />
+  <circle cx="21" cy="18" r="1.5" fill="#FFFFFF" opacity="0.9" />
+</svg>

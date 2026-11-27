@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <!-- Rounded Apple Touch Canvas -->
+  <rect width="180" height="180" rx="40" fill="#0A0A0A" />
+  <rect x="2" y="2" width="176" height="176" rx="38" stroke="rgba(255, 255, 255, 0.2)" stroke-width="4" />
+
+  <!-- SpendFlow Credit Card / Ledger Glyph -->
+  <rect x="36" y="46" width="108" height="88" rx="16" stroke="#FFFFFF" stroke-width="9" />
+  <line x1="36" y1="74" x2="144" y2="74" stroke="#FFFFFF" stroke-width="9" />
+  
+  <!-- Smart Chip / Pulse Indicator -->
+  <rect x="54" y="94" width="20" height="18" rx="4" fill="#FFFFFF" />
+  <circle cx="116" cy="103" r="8" fill="#FFFFFF" opacity="0.9" />
+</svg>
