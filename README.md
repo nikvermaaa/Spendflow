@@ -1,6 +1,5 @@
-# SpendFlow 💳 ⚡
+# SpendFlow
 > **Autonomous Corporate Spend & Vendor Approval Hub**  
-> *Product & Tech Assignment for Volopay • Build a business that runs on Claude, with $0 AI costs inside it.*
 
 [![Next.js](https://img.shields.io/badge/Next.js-14.2_App_Router-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
@@ -10,7 +9,7 @@
 
 ---
 
-## 🌐 Live Demo & Quick Links
+## Live Demo & Quick Links
 
 * **Live Web Application**: `https://your-spendflow-app.vercel.app` *(or run locally at `http://localhost:3000`)*
 * **Built-in Simulator**: Click **"Simulate"** in the top navbar to trigger live MCP payloads right in the browser with **zero configuration**.
@@ -18,7 +17,7 @@
 
 ---
 
-## 💡 The $0.00 AI Cost Thesis
+## The $0.00 AI Cost Thesis
 
 Most B2B AI SaaS startups suffer from upside-down unit economics: every time a customer runs a prompt, summarizes a contract, or clicks an action, the company pays an expensive token bill to OpenAI or Anthropic.
 
@@ -31,20 +30,9 @@ Most B2B AI SaaS startups suffer from upside-down unit economics: every time a c
 
 ---
 
-## 🚫 Assignment Constraints Checklist
-
-| Requirement | Implementation | Status |
-| :--- | :--- | :---: |
-| **Not a website builder** | B2B Spend management, procurement & AP automation platform | ✅ PASS |
-| **Not an online shop** | Corporate procurement & finance governance hub | ✅ PASS |
-| **$0 AI costs inside the app** | Zero LLM API keys (`OPENAI_API_KEY`, Anthropic SDK) inside SpendFlow | ✅ PASS |
-| **Runs from Claude** | First-class MCP server exposing structured procurement tools to Claude | ✅ PASS |
-| **Human-in-the-Loop** | Finance admins can inspect, edit amounts/caps, approve/reject, and audit changes | ✅ PASS |
-| **High Willingness to Pay** | Companies pay $50–$250/mo for spend control (Ramp, Vendr, Zip, Spendesk) | ✅ PASS |
-
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -80,7 +68,7 @@ Most B2B AI SaaS startups suffer from upside-down unit economics: every time a c
 
 ---
 
-## ⚡ How Interviewers Can Demo This
+## How somone Can Demo This
 
 You have two simple ways to evaluate SpendFlow:
 
@@ -122,7 +110,7 @@ You will see the hammer icon (🔨) appear in Claude with SpendFlow's tools read
 
 ---
 
-## 🧪 Try These Prompts in Claude
+## Try These Prompts in Claude
 
 Once connected to Claude, test the system with natural, unstructured prompts:
 
@@ -144,7 +132,7 @@ Once connected to Claude, test the system with natural, unstructured prompts:
 
 ---
 
-## 🛠️ MCP Tool Reference
+##  MCP Tool Reference
 
 | Tool Name | Parameters | Purpose |
 | :--- | :--- | :--- |
@@ -155,7 +143,7 @@ Once connected to Claude, test the system with natural, unstructured prompts:
 
 ---
 
-## ✏️ Human-in-the-Loop Governance
+## Human-in-the-Loop Governance
 
 SpendFlow guarantees that AI never makes unchecked financial commitments:
 
@@ -168,7 +156,7 @@ SpendFlow guarantees that AI never makes unchecked financial commitments:
 
 ---
 
-## 💻 Local Development
+## Local Development
 
 ### Prerequisites
 * Node.js 18.x or later
@@ -198,7 +186,7 @@ npm run start
 
 ---
 
-## 🚢 Deploying to Vercel (1 Minute)
+## Deploying to Vercel (1 Minute)
 
 1. Push your repository to GitHub.
 2. Go to [vercel.com](https://vercel.com) and click **"Add New Project"**.
@@ -208,7 +196,7 @@ npm run start
 
 ---
 
-## 📈 Business Model & Unit Economics
+## Business Model & Unit Economics
 
 | Metric | Projection | Rationale |
 | :--- | :--- | :--- |
@@ -222,6 +210,6 @@ npm run start
 
 ---
 
-## 📄 License
+## License
 
 This project was built for the **Volopay Product & Tech Assignment**. Open sourced under the [MIT License](LICENSE).
