@@ -11,7 +11,7 @@
 
 ## Live Demo & Quick Links
 
-* **Live Web Application**: `https://your-spendflow-app.vercel.app` *(or run locally at `http://localhost:3000`)*
+* **Live Web Application**: `https://spendfloww.vercel.app/#overview` *(or run locally at `http://localhost:3000`)*
 * **Built-in Simulator**: Click **"Simulate"** in the top navbar to trigger live MCP payloads right in the browser with **zero configuration**.
 * **Connect Claude Desktop**: Full support for **macOS**, **Windows**, and **Linux** via Model Context Protocol.
 
